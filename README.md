@@ -21,3 +21,7 @@ Depuis monolith, démarrer MySQL et lancer Spring Boot avec le JDK 17 et Maven.
     mvn spring-boot:run
 
 Swagger est disponible sur <http://localhost:8080/swagger-ui.html>. La suite automatisée s’exécute avec mvn test. Voir [la fiche d’atelier](docs/chapitre02.md).
+
+## Chapitre 03 · Découpage du backend
+
+Démarrer MySQL avec docker compose -f infra/compose.yaml up -d --wait mysql, puis construire avec mvn verify. Démarrer les modules candidat, job et canditature dans des terminaux distincts avec mvn spring-boot:run depuis chacun de leurs dossiers. Voir [la conception et les commandes Node/Python](docs/chapitre03.md).
