@@ -33,3 +33,7 @@ Lancer d’abord le module microservices/eureka avec mvn spring-boot:run. Relanc
 ## Chapitre 05 · API Gateway
 
 Démarrer le module microservices/gateway avec mvn spring-boot:run. Le catalogue est disponible sur <http://localhost:8085> et Swagger sur <http://localhost:8085/swagger-ui.html>. Voir [les routes et les tests](docs/chapitre05.md).
+
+## Chapitre 07 · RabbitMQ
+
+Ajouter rabbitmq aux services de docker compose -f infra/compose.yaml up -d --wait, puis lancer Candidat et Job. La console est sur <http://localhost:15677> (jobboard / jobboard-local). Voir [le scénario de livraison et de reprise](docs/chapitre07.md).

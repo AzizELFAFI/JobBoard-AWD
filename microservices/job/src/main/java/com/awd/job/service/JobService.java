@@ -5,6 +5,7 @@ import com.awd.job.dto.JobResponse;
 import com.awd.job.entity.Job;
 import com.awd.job.exception.ResourceNotFoundException;
 import com.awd.job.mapper.JobMapper;
+import com.awd.job.messaging.JobOutbox;
 import com.awd.job.repository.JobRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +18,12 @@ public class JobService {
 
     private final JobRepository jobRepository;
     private final CategoryService categoryService;
+    private final JobOutbox outbox;
 
-    public JobService(JobRepository jobRepository, CategoryService categoryService) {
+    public JobService(JobRepository jobRepository, CategoryService categoryService, JobOutbox outbox) {
         this.jobRepository = jobRepository;
         this.categoryService = categoryService;
+        this.outbox = outbox;
     }
 
     /** Lists jobs, optionally filtered by availability and/or category. */
@@ -40,7 +43,11 @@ public class JobService {
     public JobResponse create(JobRequest request) {
         Job job = new Job();
         JobMapper.updateEntity(job, request, categoryService.getCategory(request.categoryId()));
-        return JobMapper.toResponse(jobRepository.save(job));
+        Job saved = jobRepository.save(job);
+        if (saved.isAvailable()) {
+            outbox.enqueue(saved.getName());
+        }
+        return JobMapper.toResponse(saved);
     }
 
     public JobResponse update(Long id, JobRequest request) {
@@ -52,6 +59,9 @@ public class JobService {
     /** Opens or closes a job without sending the whole object. */
     public JobResponse setAvailability(Long id, boolean available) {
         Job job = getJob(id);
+        if (available && !job.isAvailable()) {
+            outbox.enqueue(job.getName());
+        }
         job.setAvailable(available);
         return JobMapper.toResponse(job);
     }

@@ -16,5 +16,18 @@ services:
       interval: 5s
       timeout: 4s
       retries: 35
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: jobboard
+      RABBITMQ_DEFAULT_PASS: jobboard-local
+    ports: ["127.0.0.1:5677:5672", "127.0.0.1:15677:15672"]
+    volumes: ["rabbit_data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
 volumes:
+  rabbit_data:
   job_data:
