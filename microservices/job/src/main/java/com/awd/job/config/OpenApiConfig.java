@@ -1,6 +1,12 @@
 package com.awd.job.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.security.OAuthFlow;
+import io.swagger.v3.oas.models.security.OAuthFlows;
+import io.swagger.v3.oas.models.security.Scopes;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.servers.Server;
@@ -14,8 +20,15 @@ import java.util.List;
 public class OpenApiConfig {
 
     @Bean
-    public OpenAPI jobOpenApi(@Value("${server.port:8082}") String port) {
+    public OpenAPI jobOpenApi(@Value("${jobboard-security.issuer}") String issuer) {
         return new OpenAPI()
+                .components(new Components().addSecuritySchemes("keycloak",
+                        new SecurityScheme().type(SecurityScheme.Type.OAUTH2)
+                                .flows(new OAuthFlows().authorizationCode(new OAuthFlow()
+                                        .authorizationUrl(issuer + "/protocol/openid-connect/auth")
+                                        .tokenUrl(issuer + "/protocol/openid-connect/token")
+                                        .scopes(new Scopes().addString("openid", "Identité OpenID Connect"))))))
+                .addSecurityItem(new SecurityRequirement().addList("keycloak", "openid"))
                 .info(new Info()
                         .title("Job Microservice API")
                         .version("1.0.0")

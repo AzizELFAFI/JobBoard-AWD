@@ -27,6 +27,9 @@ jobboard:
 springdoc:
   swagger-ui:
     disable-swagger-default-url: true
+    oauth:
+      client-id: jobboard-web
+      use-pkce-with-authorization-code-grant: true
     urls:
       - { name: Offres, url: /docs/job }
       - { name: Candidats, url: /docs/candidat }
@@ -38,3 +41,7 @@ management:
     web:
       exposure:
         include: health,info
+
+jobboard-security:
+  issuer: ${KEYCLOAK_ISSUER:http://localhost:8099/realms/Job_Board_Realm}
+  jwks: ${KEYCLOAK_JWKS:http://localhost:8099/realms/Job_Board_Realm/protocol/openid-connect/certs}

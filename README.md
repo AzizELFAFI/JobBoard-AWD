@@ -37,3 +37,7 @@ Démarrer le module microservices/gateway avec mvn spring-boot:run. Le catalogue
 ## Chapitre 07 · RabbitMQ
 
 Ajouter rabbitmq aux services de docker compose -f infra/compose.yaml up -d --wait, puis lancer Candidat et Job. La console est sur <http://localhost:15677> (jobboard / jobboard-local). Voir [le scénario de livraison et de reprise](docs/chapitre07.md).
+
+## Chapitre 08 · Keycloak
+
+Ajouter keycloak aux services de docker compose -f infra/compose.yaml up -d, puis démarrer la Gateway, Candidat et Job. Swagger prend en charge l’Authorization Code avec PKCE. Voir [les rôles et les scénarios HTTP](docs/chapitre08.md).
