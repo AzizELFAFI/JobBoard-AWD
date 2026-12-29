@@ -25,3 +25,7 @@ Swagger est disponible sur <http://localhost:8080/swagger-ui.html>. La suite aut
 ## Chapitre 03 · Découpage du backend
 
 Démarrer MySQL avec docker compose -f infra/compose.yaml up -d --wait mysql, puis construire avec mvn verify. Démarrer les modules candidat, job et canditature dans des terminaux distincts avec mvn spring-boot:run depuis chacun de leurs dossiers. Voir [la conception et les commandes Node/Python](docs/chapitre03.md).
+
+## Chapitre 04 · Découverte et observabilité
+
+Lancer d’abord le module microservices/eureka avec mvn spring-boot:run. Relancer les services du chapitre 03 en laissant Eureka activé. Consulter <http://localhost:8761> et [le protocole de vérification](docs/chapitre04.md).

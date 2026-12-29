@@ -8,10 +8,12 @@ import os
 from fastapi import FastAPI
 
 from app.routers import notification
+from app.discovery import lifespan
 
 PORT = int(os.getenv("PORT", "8084"))
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Notification Microservice API",
     version="1.0.0",
     description=(
@@ -27,6 +29,16 @@ app = FastAPI(
 )
 
 app.include_router(notification.router)
+
+
+@app.get("/health")
+def health():
+    return {"status": "UP"}
+
+
+@app.get("/info")
+def info():
+    return {"app": "notification", "runtime": "Python"}
 
 # TODO (students): if you add other routers, include them here.
 

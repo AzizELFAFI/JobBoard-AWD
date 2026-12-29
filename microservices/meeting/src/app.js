@@ -6,6 +6,8 @@ const meetingRoutes = require('./routes/meeting.routes');
 const app = express();
 
 app.use(express.json());
+app.get('/health', (req, res) => res.json({ status: 'UP' }));
+app.get('/info', (req, res) => res.json({ app: 'meeting', runtime: 'Node.js' }));
 
 // ---- Swagger documentation ----
 app.get('/v3/api-docs', (req, res) => res.json(openapiSpec));

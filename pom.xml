@@ -3,6 +3,7 @@
   <groupId>com.awd</groupId><artifactId>jobboard-workshops</artifactId><version>1.0.0</version>
   <packaging>pom</packaging>
   <modules>
+    <module>microservices/eureka</module>
     <module>microservices/candidat</module>
     <module>microservices/job</module>
     <module>microservices/canditature</module>
