@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "JobBoard | Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8085"
+    }
+  ],
+  "item": [
+    {
+      "name": "Offres",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/jobs?available=true"
+      }
+    },
+    {
+      "name": "Candidat",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/mic1/candidates"
+      }
+    },
+    {
+      "name": "Candidature",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/mic3/candidature/hello"
+      }
+    },
+    {
+      "name": "Entretien",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/meetings/hello"
+      }
+    },
+    {
+      "name": "Notification",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/notifications/hello"
+      }
+    }
+  ]
+}

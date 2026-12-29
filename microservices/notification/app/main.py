@@ -21,7 +21,7 @@ app = FastAPI(
         "Only the hello endpoint is implemented; the notification logic is to be developed by students."
     ),
     contact={"name": "Badia Abouhdid"},
-    servers=[{"url": f"http://localhost:{PORT}", "description": "Local"}],
+    servers=[{"url": "/", "description": "Local"}],
     # Same URLs as the other microservices of the project
     docs_url="/swagger-ui",       # Swagger UI
     openapi_url="/v3/api-docs",   # OpenAPI JSON

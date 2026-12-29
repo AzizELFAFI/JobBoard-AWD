@@ -1,0 +1,40 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 3000
+            response-timeout: 12s
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://127.0.0.1:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+jobboard:
+  routing-mode: ${ROUTING_MODE:discovery}
+  candidat-url: ${CANDIDAT_URL:http://127.0.0.1:8081}
+  job-url: ${JOB_URL:http://127.0.0.1:8082}
+  candidature-url: ${CANDIDATURE_URL:http://127.0.0.1:8086}
+  meeting-url: ${MEETING_URL:http://127.0.0.1:8083}
+  notification-url: ${NOTIFICATION_URL:http://127.0.0.1:8084}
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    urls:
+      - { name: Offres, url: /docs/job }
+      - { name: Candidats, url: /docs/candidat }
+      - { name: Candidature, url: /docs/candidature }
+      - { name: Entretiens, url: /docs/meeting }
+      - { name: Notifications, url: /docs/notification }
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

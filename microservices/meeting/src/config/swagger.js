@@ -4,7 +4,6 @@
  *
  * TODO (students): document every new route in `paths` and every new object in `components.schemas`.
  */
-const PORT = process.env.PORT || 8083;
 
 module.exports = {
   openapi: '3.0.3',
@@ -15,7 +14,7 @@ module.exports = {
       'Only the hello endpoint is implemented; the meeting logic is to be developed by students.',
     contact: { name: 'Badia Abouhdid' },
   },
-  servers: [{ url: `http://localhost:${PORT}`, description: 'Local' }],
+  servers: [{ url: '/', description: 'Hôte courant' }],
   tags: [{ name: 'Meetings', description: 'Meeting endpoints' }],
   paths: {
     '/api/meetings/hello': {

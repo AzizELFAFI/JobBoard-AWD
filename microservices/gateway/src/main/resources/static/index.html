@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobBoard · Offres</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Job<span>Board</span></a>
+  <nav aria-label="Navigation"><a href="#offres">Explorer les offres</a><a href="/swagger-ui.html">Documentation API</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Et si votre prochain poste était ici&nbsp;?</h1>
+    <form id="filters" role="search">
+      <label>Mot-clé<input name="search" type="search" placeholder="Ex. Java"></label>
+      <label>Catégorie<select name="category"><option value="">Toutes les catégories</option></select></label>
+      <button>Rechercher</button>
+    </form>
+  </section>
+  <section id="offres">
+    <div class="section-head"><h2>Les offres ouvertes</h2><p id="status" role="status" aria-live="polite">Chargement des offres…</p></div>
+    <div id="jobs" class="grid"></div>
+  </section>
+</main>
+<footer>JobBoard · Atelier AWD</footer>
+</body>
+</html>

@@ -7,5 +7,6 @@
     <module>microservices/candidat</module>
     <module>microservices/job</module>
     <module>microservices/canditature</module>
+    <module>microservices/gateway</module>
   </modules>
 </project>

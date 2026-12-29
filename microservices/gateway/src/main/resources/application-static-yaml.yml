@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: candidat-yaml
+              uri: ${CANDIDAT_URL:http://127.0.0.1:8081}
+              predicates: ["Path=/mic1/**,/candidat/**"]
+              filters: ['RewritePath=^/candidat/(?<rest>.*)$, /mic1/$\{rest}']
+            - id: candidat-docs-yaml
+              uri: ${CANDIDAT_URL:http://127.0.0.1:8081}
+              predicates: ["Path=/docs/candidat"]
+              filters: ["SetPath=/v3/api-docs"]
+eureka:
+  client:
+    enabled: false
