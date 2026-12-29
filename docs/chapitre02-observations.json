@@ -1,0 +1,344 @@
+{
+  "openapi": "3.1.0",
+  "paths": 16,
+  "operations": 31,
+  "tags": [
+    "Addresses",
+    "Candidates",
+    "Candidatures",
+    "Categories",
+    "Jobs"
+  ],
+  "schemaRequired": [
+    "candidateId",
+    "jobId"
+  ],
+  "applicationResponses": [
+    "201",
+    "400",
+    "404",
+    "409"
+  ],
+  "subresources": [
+    "/api/candidates/{id}/address/{addressId}",
+    "/api/jobs/{id}/availability",
+    "/api/jobs/{jobId}/applications",
+    "/api/categories/{id}/jobs",
+    "/api/candidates/{candidateId}/applications",
+    "/api/candidates/{id}/address"
+  ],
+  "observations": [
+    {
+      "label": "1. Offres ouvertes",
+      "method": "GET",
+      "path": "/api/jobs?available=true&categoryId=1",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "body": [
+        {
+          "id": 2,
+          "name": "Angular Developer",
+          "description": "Develop web front-ends with Angular",
+          "available": true,
+          "date": "2026-09-10",
+          "category": {
+            "id": 1,
+            "name": "Software Development",
+            "description": "Backend, frontend and mobile development jobs"
+          }
+        },
+        {
+          "id": 1,
+          "name": "Java Spring Boot Developer",
+          "description": "Build microservices with Spring Boot and Spring Cloud",
+          "available": true,
+          "date": "2026-09-01",
+          "category": {
+            "id": 1,
+            "name": "Software Development",
+            "description": "Backend, frontend and mobile development jobs"
+          }
+        }
+      ]
+    },
+    {
+      "label": "2. Créer le candidat",
+      "method": "POST",
+      "path": "/api/candidates",
+      "status": 201,
+      "location": "http://127.0.0.1:8080/api/candidates/5",
+      "contentType": "application/json",
+      "body": {
+        "id": 5,
+        "firstname": "Nour",
+        "lastname": "Démo",
+        "email": "atelier-0d7ba9f611@example.test",
+        "address": {
+          "id": 4,
+          "street": "Rue de la Liberté",
+          "houseNumber": "8",
+          "zipCode": "2080",
+          "candidateId": 5
+        }
+      }
+    },
+    {
+      "label": "3. Postuler",
+      "method": "POST",
+      "path": "/api/applications",
+      "status": 201,
+      "location": "http://127.0.0.1:8080/api/applications/6",
+      "contentType": "application/json",
+      "body": {
+        "id": 6,
+        "applicationDate": "2026-12-30",
+        "motivation": "Je souhaite rejoindre une équipe front-end.",
+        "candidate": {
+          "id": 5,
+          "firstname": "Nour",
+          "lastname": "Démo",
+          "email": "atelier-0d7ba9f611@example.test"
+        },
+        "job": {
+          "id": 2,
+          "name": "Angular Developer",
+          "available": true,
+          "category": "Software Development"
+        }
+      }
+    },
+    {
+      "label": "4. Consulter les candidatures",
+      "method": "GET",
+      "path": "/api/candidates/5/applications",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "body": [
+        {
+          "id": 6,
+          "applicationDate": "2026-12-30",
+          "motivation": "Je souhaite rejoindre une équipe front-end.",
+          "candidate": {
+            "id": 5,
+            "firstname": "Nour",
+            "lastname": "Démo",
+            "email": "atelier-0d7ba9f611@example.test"
+          },
+          "job": {
+            "id": 2,
+            "name": "Angular Developer",
+            "available": true,
+            "category": "Software Development"
+          }
+        }
+      ]
+    },
+    {
+      "label": "5. Modifier",
+      "method": "PUT",
+      "path": "/api/applications/6",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "body": {
+        "id": 6,
+        "applicationDate": "2026-12-30",
+        "motivation": "Motivation mise à jour",
+        "candidate": {
+          "id": 5,
+          "firstname": "Nour",
+          "lastname": "Démo",
+          "email": "atelier-0d7ba9f611@example.test"
+        },
+        "job": {
+          "id": 2,
+          "name": "Angular Developer",
+          "available": true,
+          "category": "Software Development"
+        }
+      }
+    },
+    {
+      "label": "6. Retirer",
+      "method": "DELETE",
+      "path": "/api/applications/6",
+      "status": 204,
+      "location": null,
+      "contentType": null,
+      "body": null
+    },
+    {
+      "label": "7. Répéter le retrait",
+      "method": "DELETE",
+      "path": "/api/applications/6",
+      "status": 404,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Resource not found",
+        "status": 404,
+        "detail": "Application with id 6 not found",
+        "instance": "/api/applications/6"
+      }
+    },
+    {
+      "label": "E1. Validation",
+      "method": "POST",
+      "path": "/api/candidates",
+      "status": 400,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Validation failed",
+        "status": 400,
+        "detail": "One or more fields are invalid",
+        "instance": "/api/candidates",
+        "errors": {
+          "email": "email must be a valid email address"
+        }
+      }
+    },
+    {
+      "label": "E2. JSON invalide",
+      "method": "POST",
+      "path": "/api/candidates",
+      "status": 400,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Malformed request",
+        "status": 400,
+        "detail": "Request body is missing or is not valid JSON",
+        "instance": "/api/candidates"
+      }
+    },
+    {
+      "label": "E3. Identifiant non numérique",
+      "method": "GET",
+      "path": "/api/jobs/abc",
+      "status": 400,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Invalid parameter",
+        "status": 400,
+        "detail": "Parameter 'id' has an invalid value: abc",
+        "instance": "/api/jobs/abc"
+      }
+    },
+    {
+      "label": "E4. Date future",
+      "method": "POST",
+      "path": "/api/applications",
+      "status": 400,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Validation failed",
+        "status": 400,
+        "detail": "One or more fields are invalid",
+        "instance": "/api/applications",
+        "errors": {
+          "applicationDate": "applicationDate cannot be in the future"
+        }
+      }
+    },
+    {
+      "label": "E5. Offre inconnue",
+      "method": "GET",
+      "path": "/api/jobs/999999",
+      "status": 404,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Resource not found",
+        "status": 404,
+        "detail": "Job with id 999999 not found",
+        "instance": "/api/jobs/999999"
+      }
+    },
+    {
+      "label": "E6. Offre fermée",
+      "method": "POST",
+      "path": "/api/applications",
+      "status": 409,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Job 4 is not available anymore",
+        "instance": "/api/applications"
+      }
+    },
+    {
+      "label": "E7. Doublon de candidature",
+      "method": "POST",
+      "path": "/api/applications",
+      "status": 409,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Candidate 5 already applied to job 2",
+        "instance": "/api/applications"
+      }
+    },
+    {
+      "label": "E8. Doublon d’e-mail",
+      "method": "POST",
+      "path": "/api/candidates",
+      "status": 409,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "A candidate with email amine.bensalah@example.com already exists",
+        "instance": "/api/candidates"
+      }
+    },
+    {
+      "label": "E9. Offre avec candidatures",
+      "method": "DELETE",
+      "path": "/api/jobs/1",
+      "status": 409,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Job 1 has applications; delete them first",
+        "instance": "/api/jobs/1"
+      }
+    },
+    {
+      "label": "E10. Catégorie avec offres",
+      "method": "DELETE",
+      "path": "/api/categories/1",
+      "status": 409,
+      "location": null,
+      "contentType": "application/problem+json",
+      "body": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Category 1 still has jobs; delete or move them first",
+        "instance": "/api/categories/1"
+      }
+    }
+  ]
+}

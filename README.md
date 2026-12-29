@@ -12,3 +12,12 @@ Depuis le dossier symfony, installer et lancer la démo locale (PHP 8.2+, Compos
     php -S 127.0.0.1:8000 -t public
 
 Ouvrir <http://127.0.0.1:8000>. La création du schéma et le chargement des données sont à faire sur une base neuve. Le fichier symfony/README.md indique les comptes de démonstration.
+
+## Chapitre 02 · API REST monolithique
+
+Depuis monolith, démarrer MySQL et lancer Spring Boot avec le JDK 17 et Maven.
+
+    docker compose up -d --wait
+    mvn spring-boot:run
+
+Swagger est disponible sur <http://localhost:8080/swagger-ui.html>. La suite automatisée s’exécute avec mvn test. Voir [la fiche d’atelier](docs/chapitre02.md).
