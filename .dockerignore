@@ -1,0 +1,15 @@
+**
+!microservices/
+!microservices/*/
+!microservices/*/target/
+!microservices/*/target/*.jar
+!microservices/meeting/Dockerfile
+!microservices/meeting/package*.json
+!microservices/meeting/src/
+!microservices/meeting/src/**
+!microservices/notification/Dockerfile
+!microservices/notification/requirements.txt
+!microservices/notification/app/
+!microservices/notification/app/**
+!docker/
+!docker/Dockerfile.java

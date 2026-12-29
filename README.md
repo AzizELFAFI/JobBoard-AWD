@@ -41,3 +41,13 @@ Ajouter rabbitmq aux services de docker compose -f infra/compose.yaml up -d --wa
 ## Chapitre 08 · Keycloak
 
 Ajouter keycloak aux services de docker compose -f infra/compose.yaml up -d, puis démarrer la Gateway, Candidat et Job. Swagger prend en charge l’Authorization Code avec PKCE. Voir [les rôles et les scénarios HTTP](docs/chapitre08.md).
+
+## Chapitre 09 · Exécution dans Docker
+
+À la racine, avec JDK 17, Maven et Docker Compose.
+
+    mvn verify
+    docker compose up --build -d
+    docker compose ps
+
+Ouvrir le [catalogue](http://localhost:8185), [Swagger](http://localhost:8185/swagger-ui.html), [Eureka](http://localhost:8871) et [Keycloak](http://localhost:8199). Le registre et la passerelle peuvent prendre quelques dizaines de secondes pour voir toutes les instances. Voir [les conteneurs et les essais](docs/chapitre09.md).

@@ -1,0 +1,7 @@
+management:
+  info:
+    env:
+      enabled: true
+info:
+  workshop:
+    platform: JobBoard AWD

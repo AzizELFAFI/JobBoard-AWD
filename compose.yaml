@@ -1,0 +1,127 @@
+name: jobboard-awd
+x-java: &java
+  context: .
+  dockerfile: docker/Dockerfile.java
+x-client: &client
+  EUREKA_URL: http://eureka:8761/eureka/
+  KEYCLOAK_ISSUER: http://localhost:8199/realms/Job_Board_Realm
+  KEYCLOAK_JWKS: http://keycloak:8099/realms/Job_Board_Realm/protocol/openid-connect/certs
+  SPRING_CLOUD_CONFIG_ENABLED: "true"
+  SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
+  JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx256m"
+services:
+  config:
+    build:
+      <<: *java
+      args: { MODULE: config }
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx192m"
+    ports: ["127.0.0.1:8888:8888"]
+  eureka:
+    build:
+      <<: *java
+      args: { MODULE: eureka }
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx192m"
+    ports: ["127.0.0.1:8871:8761"]
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: jobboard-local
+      MYSQL_DATABASE: job_db
+      MYSQL_USER: jobboard
+      MYSQL_PASSWORD: jobboard-local
+    volumes:
+      - job_data:/var/lib/mysql
+      - ./microservices/job/database/job_db.sql:/docker-entrypoint-initdb.d/01-job.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-ujobboard", "-pjobboard-local", "job_db", "-e", "SELECT 1 FROM job LIMIT 1"]
+      interval: 5s
+      timeout: 4s
+      retries: 35
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: jobboard
+      RABBITMQ_DEFAULT_PASS: jobboard-local
+    volumes: ["rabbit_data:/var/lib/rabbitmq"]
+    ports: ["127.0.0.1:15687:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.1
+    command: ["start-dev", "--import-realm", "--http-port=8099"]
+    environment:
+      KC_HOSTNAME: http://localhost:8199
+      KC_BOOTSTRAP_ADMIN_USERNAME: local-console
+      KC_BOOTSTRAP_ADMIN_PASSWORD: jobboard-console-local
+    volumes:
+      - ./infra/keycloak:/opt/keycloak/data/import:ro
+      - keycloak_data:/opt/keycloak/data
+    ports: ["127.0.0.1:8199:8099"]
+  candidat:
+    build:
+      <<: *java
+      args: { MODULE: candidat }
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+      eureka: { condition: service_started }
+      config: { condition: service_started }
+    environment:
+      <<: *client
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+    volumes: ["candidate_data:/app/data"]
+  job:
+    build:
+      <<: *java
+      args: { MODULE: job }
+    depends_on:
+      mysql: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      eureka: { condition: service_started }
+      config: { condition: service_started }
+    environment:
+      <<: *client
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/job_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+  candidature:
+    build:
+      <<: *java
+      args: { MODULE: canditature }
+    depends_on: [eureka, config]
+    environment:
+      <<: *client
+  meeting:
+    build:
+      context: .
+      dockerfile: microservices/meeting/Dockerfile
+    depends_on: [eureka]
+    environment:
+      EUREKA_URL: http://eureka:8761/eureka/
+      SERVICE_HOST: meeting
+  notification:
+    build:
+      context: .
+      dockerfile: microservices/notification/Dockerfile
+    depends_on: [eureka]
+    environment:
+      EUREKA_URL: http://eureka:8761/eureka/
+      SERVICE_HOST: notification
+  gateway:
+    build:
+      <<: *java
+      args: { MODULE: gateway }
+    depends_on: [eureka, config, candidat, job, candidature, meeting, notification, keycloak]
+    environment:
+      <<: *client
+    ports: ["127.0.0.1:8185:8085"]
+volumes:
+  job_data:
+  rabbit_data:
+  candidate_data:
+  keycloak_data:
